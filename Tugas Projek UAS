@@ -1,0 +1,58 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string namaAnak;
+    int pilihanMobil;
+    int durasi;        // durasi sewa (menit)
+    int biayaPerMenit = 1667;  // tarif
+    int totalBiaya;
+
+    // Daftar mobil
+    string mobil[9] = {"Mobil Merah", "Mobil Biru", "Mobil Putih" , "Mobil Pink " , "Mobil Hitam" , "Mobil Kuning" , "Mobil Orange" , "Mobil Krem" , "Mobil Hijau"};
+
+    cout << "=== SISTEM PENYEWAAN MOBIL AKI ANAK ===\n\n";
+
+    // Input data penyewa
+    cout << "Masukkan nama anak penyewa: ";
+    getline(cin, namaAnak);
+
+    cout << "\nPilih warna mobil yang ingin disewa:\n";
+    cout << "1. Mobil Merah\n";
+    cout << "2. Mobil Biru\n";
+    cout << "3. Mobil Putih\n";
+    cout << "4. Mobil Pink\n";
+    cout << "5. Mobil Hitam\n";
+    cout << "6. Mobil Kuning\n";
+    cout << "7. Mobil Orange\n";
+    cout << "8. Mobil Krem\n";
+    cout << "9. Mobil Hijau\n";
+    cout << "Masukkan pilihan (1-9): ";
+    cin >> pilihanMobil;
+
+    // Validasi pilihan mobil
+    if (pilihanMobil < 1 || pilihanMobil > 9) {
+        cout << "Pilihan tidak valid!\n";
+        return 0;
+    }
+
+    // Input durasi
+    cout << "Masukkan durasi sewa (menit): ";
+    cin >> durasi;
+
+    // Hitung biaya
+    totalBiaya = durasi * biayaPerMenit;
+
+    // Output ringkasan
+    cout << "\n=== RINGKASAN TRANSAKSI ===\n";
+    cout << "Nama Anak   : " << namaAnak << endl;
+    cout << "Mobil Dipilih : " << mobil[pilihanMobil - 1] << endl;
+    cout << "Durasi Sewa : " << durasi << " menit" << endl;
+    cout << "Tarif       : Rp " << biayaPerMenit << " / 1 menit" << endl;
+    cout << "Total Biaya : Rp " << totalBiaya << endl;
+
+    cout << "\nTerima kasih! Selamat bermain.\n";
+
+    return 0;
+}
